@@ -1,6 +1,7 @@
 library(tidyverse)
 library(ggpubr)
 library(ggplot2)
+library(ggcube)
 library(rstatix)
 
 #this is for me to set up my directory on my computer, you can ignore it!!!!
@@ -34,6 +35,13 @@ hs_calculate_mode <- function(hsvector){
   unique_hs[which.max(tabulate(match(hsvector, unique_hs)))]
 } #create a function for mode
 hs_calculate_mode(hsvector)
+
+ggplot(successdata, aes(x = High_School_GPA, z = University_GPA, y = SAT_Score, xmin = min(High_School_GPA))) +
+  geom_point_3d() + coord_3d() +
+  labs(title = "University GPA based on High School GPA \n& SAT Score",
+       x = "High School GPA",
+       y = "SAT Score",
+       z = "University GPA")
 
 #SAT Score:
 mean(successdata$SAT_Score, na.rm = TRUE)
