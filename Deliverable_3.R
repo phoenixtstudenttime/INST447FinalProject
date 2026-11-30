@@ -4,11 +4,6 @@ library(ggplot2)
 library(ggcube)
 library(rstatix)
 
-#this is for me to set up my directory on my computer, you can ignore it!!!!
-#setwd("~/INST447/TeamProject")
-#dir("~/INST447/TeamProject")
-#getwd()
-
 #import the data
 #download.file("education_career_success.csv")
 file.exists("education_career_success.csv")
@@ -152,9 +147,9 @@ salary_calculate_mode <- function(salary_vector){
 salary_calculate_mode(salary_vector)
 
 #Current Job Level (Not numeric)
-mean(successdata$Current_Job_Level, na.rm = TRUE)
-median(successdata$Current_Job_Level, na.rm = TRUE)
-current_job_vector <- successdata$Starting_Salary
+#mean(successdata$Current_Job_Level, na.rm = TRUE)
+#median(successdata$Current_Job_Level, na.rm = TRUE)
+current_job_vector <- successdata$Current_Job_Level #fixed variable name
 unique_current_job <- unique(current_job_vector)
 current_job_positions <- match(current_job_vector, unique_current_job)
 current_job_freq <- tabulate(current_job_positions) #calculate frequencies
@@ -227,13 +222,18 @@ max(successdata$Starting_Salary, na.rm = TRUE)
 range(successdata$Starting_Salary, na.rm = TRUE)
 quantile(successdata$Starting_Salary, na.rm = TRUE)
 #Current Job Level
-sd(successdata$Current_Job_Level, na.rm = TRUE)
-var(successdata$Current_Job_Level, na.rm = TRUE)
+#sd(successdata$Current_Job_Level, na.rm = TRUE)
+#var(successdata$Current_Job_Level, na.rm = TRUE)
 min(successdata$Current_Job_Level, na.rm = TRUE)
 max(successdata$Current_Job_Level, na.rm = TRUE)
 range(successdata$Current_Job_Level, na.rm = TRUE)
-quantile(successdata$Current_Job_Level, na.rm = TRUE)
-
+#quantile(successdata$Current_Job_Level, na.rm = TRUE)
+  #calculate frequency
+table(successdata$Current_Job_Level)
+  #calculate relative frequency
+prop.table(table(successdata$Current_Job_Level))
+  #calculate the percentage
+prop.table(table(successdata$Current_Job_Level))*100
 
 #use sapply() to calculate the mean and standard deviation for all
 academic_scores <- successdata[c("High_School_GPA", "SAT_Score", "University_GPA")]
@@ -244,7 +244,7 @@ experience_scores <- successdata[c("Internships_Completed", "Projects_Completed"
 sapply(experience_scores, mean, na.rm = TRUE)
 sapply(experience_scores, sd, na.rm = TRUE)
 
-jobsuccess_scores <- successdata[c("Job_Offers", "Starting_Salary", "Current_Job_Level")]
+jobsuccess_scores <- successdata[c("Job_Offers", "Starting_Salary")]
 sapply(jobsuccess_scores, mean, na.rm = TRUE)
 sapply(jobsuccess_scores, sd, na.rm = TRUE)
 
@@ -255,6 +255,12 @@ summary(successdata)
 
 #calculate the mean and standard deviation for different regions
 #I'll use field of study column
+#Important run these again!!!
+library(tidyverse)
+library(ggpubr)
+library(ggplot2)
+library(rstatix)
+
 #HS GPA:
 successdata %>%
   group_by(Field_of_Study) %>%
@@ -295,14 +301,13 @@ successdata %>%
   group_by(Field_of_Study) %>%
   get_summary_stats(Starting_Salary, type = "mean_sd")
 
-#Current Job Level
-successdata %>%
-  group_by(Field_of_Study) %>%
-  get_summary_stats(Current_Job_Level, type = "mean_sd")
-
-```
-
-
-
-
+#Current Job Level: this column is different because it is non-numeric.
+#have to use a different method
+#successdata %>%
+#  group_by(Field_of_Study) %>%
+#  get_summary_stats(Current_Job_Level, type = "mean_sd")
+#calculate the frequency
+table(successdata$Field_of_Study, successdata$Current_Job_Level)
+#calculate percentage
+prop.table(table(successdata$Field_of_Study, successdata$Current_Job_Level), margin = 1)*100
 
