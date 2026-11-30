@@ -394,3 +394,30 @@ plot(successdata$SAT_Score,
      ylab = "Starting Salary ($)",
      pch = 19,
      col = "steelblue")
+
+plot(successdata$Internships_Completed,
+     successdata$Starting_Salary,
+     main = "Internships vs. Salary",
+     xlab = "Internships Completed",
+     ylab = "Starting Salary ($)",
+     pch = 19,
+     col = "darkgreen")
+
+plot(successdata$Projects_Completed,
+     successdata$Starting_Salary,
+     main = "Projects vs. Salary",
+     xlab = "Projects Completed",
+     ylab = "Starting Salary ($)",
+     pch = 19,
+     col = "darkgreen")
+
+# Certifications vs. Starting Salary Relationship
+plot(successdata$Certifications,
+     successdata$Starting_Salary,
+     main = "Certifications vs. Salary",
+     xlab = "Certifications Completed",
+     ylab = "Starting Salary ($)",
+     pch = 19,
+     col = "darkgreen")
+
+par(mfrow = c(1, 1))
