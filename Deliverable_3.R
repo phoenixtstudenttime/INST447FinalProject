@@ -311,3 +311,86 @@ table(successdata$Field_of_Study, successdata$Current_Job_Level)
 #calculate percentage
 prop.table(table(successdata$Field_of_Study, successdata$Current_Job_Level), margin = 1)*100
 
+
+# Academic Performance Histograms
+par(mfrow = c(1, 3))
+hist(successdata$High_School_GPA,
+     main = "High School GPA",
+     xlab = "GPA",
+     col = "lightblue")
+
+hist(successdata$University_GPA,
+     main = "University GPA",
+     xlab = "GPA",
+     col = "lightblue")
+
+hist(successdata$SAT_Score,
+     main = "SAT Scores",
+     xlab = "SAT Score",
+     col = "lightblue")
+par(mfrow = c(1, 1))
+
+# Professional Experience Histograms 
+par(mfrow = c(1, 3))
+barplot(table(successdata$Internships_Completed),
+        main = "Internships Completed",
+        xlab = "Number of Internships",
+        ylab = "Frequency",
+        col = "lightblue")
+
+barplot(table(successdata$Projects_Completed),
+        main = "Projects Completed",
+        xlab = "Number of Projects",
+        ylab = "Frequency",
+        col = "lightblue")
+
+barplot(table(successdata$Certifications),
+        main = "Certifications Completed",
+        xlab = "Number of Certifications",
+        ylab = "Frequency",
+        col = "lightblue")
+par(mfrow = c(1, 1))
+
+# Professional Experience Histograms: 
+par(mfrow = c(1, 3))
+hist(successdata$Starting_Salary,
+     main = "Starting Salaries",
+     xlab = "Starting Salary ($)",
+     col = "lightblue")
+
+barplot(table(successdata$Job_Offers),
+        main = "Job Offers Received",
+        xlab = "Number of Job Offers",
+        ylab = "Frequency",
+        col = "lightblue")
+
+barplot(table(successdata$Current_Job_Level),
+        main = "Current Job Level",
+        xlab = "Job Level",
+        ylab = "Frequency",
+        col = "lightblue")
+par(mfrow = c(1, 1))
+# Academic Performance vs. Starting Salary 
+plot(successdata$High_School_GPA,
+     successdata$Starting_Salary,
+     main = "High School GPA vs. Salary",
+     xlab = "High School GPA",
+     ylab = "Starting Salary ($)",
+     pch = 19,
+     col = "steelblue")
+
+plot(successdata$University_GPA,
+     successdata$Starting_Salary,
+     main = "University GPA vs. Salary",
+     xlab = "University GPA",
+     ylab = "Starting Salary ($)",
+     pch = 19,
+     col = "steelblue")
+
+plot(successdata$SAT_Score,
+     successdata$Starting_Salary,
+     main = "SAT Score vs. Salary",
+     xlab = "SAT Score",
+     ylab = "Starting Salary ($)",
+     pch = 19,
+     col = "steelblue")
