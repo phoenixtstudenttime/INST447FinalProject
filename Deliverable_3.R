@@ -421,3 +421,37 @@ plot(successdata$Certifications,
      col = "darkgreen")
 
 par(mfrow = c(1, 1))
+
+#------------------------------------------------------------------
+
+#Testing Hypothesis 1:
+
+
+#Testing Hypothesis 2:
+#check for assumptions:
+successdata %>%
+  group_by(Current_Job_Level) %>%
+  get_summary_stats(Projects_Completed, type = "mean_sd")
+ggboxplot(successdata, x="Current_Job_Level", y="Projects_Completed")
+
+#create a bar chart showing a number of projects completed per job level
+successdata$Current_Job_Level <- factor(successdata$Current_Job_Level)
+plot(successdata$Current_Job_Level,
+     main = "Average Number of Projects Completed Per Job Level",
+     xlab="Current_Job_Level",
+     ylab="Projects_Completed",
+     col= c("blue"))
+
+#check for any duplicates
+anyDuplicated(successdata$Student_ID)
+#check for normality
+successdata %>%
+  group_by(Current_Job_Level) %>%
+  filter(n_distinct(Projects_Completed) > 1) %>%
+  shapiro_test(Projects_Completed)
+#check for homogeneity:
+successdata %>%
+  levene_test(Projects_Completed ~ Current_Job_Level)
+#compute the Kruskal-Wallis test
+hypo2_test <- kruskal_test(Projects_Completed ~ Current_Job_Level, data = successdata)
+hypo2_test
