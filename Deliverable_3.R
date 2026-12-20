@@ -437,10 +437,26 @@ ggboxplot(successdata, x="Current_Job_Level", y="Projects_Completed")
 #create a bar chart showing a number of projects completed per job level
 successdata$Current_Job_Level <- factor(successdata$Current_Job_Level)
 plot(successdata$Current_Job_Level,
-     main = "Average Number of Projects Completed Per Job Level",
+     main = "Number of Projects Completed Per Job Level",
      xlab="Current_Job_Level",
      ylab="Projects_Completed",
      col= c("blue"))
+
+#gather the average number of projects
+#create a bar chart showing average number of projects completed per job level
+mean_projects <- aggregate(
+  Projects_Completed ~ Current_Job_Level,
+  data = successdata,
+  FUN = mean)
+barplot(
+  mean_projects$Projects_Completed,
+  names.arg = mean_projects$Current_Job_Level,
+  main = "Mean Number of Projects Completed by Job Level",
+  xlab = "Current_Job_Level",
+  ylab = "Mean Number of Projects Completed",
+  col = "blue",
+  ylim = c(0, 10))
+
 
 #check for any duplicates
 anyDuplicated(successdata$Student_ID)
